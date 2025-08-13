@@ -1,0 +1,61 @@
+Subject: Batch Report for {{ batch.batch_number }}: Identified Issues and Required Actions
+
+Dear {{ chef.name }},
+
+This report provides details on the identified issues for batch {{ batch.batch_number }}.
+
+Batch Report: {{ batch.batch_number }}
+
+Product Information:
+- Product ID: {{ batch.fk_product_id }}
+- Company ID: {{ batch.fk_company_id }}
+- Status: {{ batch.status }}
+- Production Date and Time: {{ batch.production_date }} at {{ batch.production_time }}
+- Expiry Date: {{ batch.expiry_date }}
+
+Personnel:
+- Chef: {{ chef.name }} (Email: {{ chef.email if chef.email else "no-email" }})
+{% if qc_members %}
+- Quality Control Managers:
+{% for qc in qc_members %}
+  - {{ qc.name }} ({{ qc.email if qc.email else "no-email" }})
+{% endfor %}
+{% else %}
+- Quality Control Managers: Currently, no Quality Control Managers are listed for this batch.
+{% endif %}
+
+Identified Issues:
+{% if issues %}
+{% for issue in issues %}
+- Issue Type: {{ issue.issue_type if issue.issue_type else "Not specified" }}
+  Description: {{ issue.description if issue.description else "No description provided" }}
+  Action Taken: {{ issue.action_taken if issue.action_taken else "No action recorded" }}
+{% endfor %}
+{% else %}
+No issues found for this batch.
+{% endif %}
+
+Critical Findings:
+{% if critical_findings %}
+{% for finding in critical_findings %}
+- Title: {{ finding.title }}
+  Status: {{ finding.status }}
+  Details: {{ finding.description }}
+  Quantity: {{ finding.quantity }}
+{% endfor %}
+{% else %}
+No critical findings documented for this batch.
+{% endif %}
+
+Quality Control Process:
+When severe issues are identified, they are documented as critical findings. The subsequent steps include:
+- Review by the Quality Control (QC) lead
+- Immediate corrective actions for critical findings
+- Documentation and final approval before closure
+
+Action Required:
+Please ensure that appropriate measures are taken to address the identified issues promptly.
+If you have any questions or require further information, please contact the responsible parties listed above.
+
+Regards,
+Batch Module System

@@ -1,0 +1,18 @@
+fastapi
+uvicorn
+SQLAlchemy>=1.4
+psycopg2-binary
+python-dotenv
+Jinja2
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+pydantic
+
+# Open API
+openai
+
+# Gmail API
+google-api-python-client 
+google-auth-httplib2 
+google-auth-oauthlib

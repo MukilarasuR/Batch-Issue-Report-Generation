@@ -1,0 +1,48 @@
+# -------------------
+# Python cache files
+# -------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.sqlite3
+
+# -------------------
+# Virtual environment
+# -------------------
+.venv/
+env/
+venv/
+
+# -------------------
+# Secrets & credentials
+# -------------------
+config/token.json
+config/gmail_credentials.json
+.env
+
+# -------------------
+# Logs
+# -------------------
+logs/
+*.log
+
+# -------------------
+# Data & temp files
+# -------------------
+data/
+tmp/
+*.tmp
+
+# -------------------
+# Editor / IDE files
+# -------------------
+.vscode/
+.idea/
+
+# -------------------
+# OS-specific
+# -------------------
+.DS_Store
+Thumbs.db
